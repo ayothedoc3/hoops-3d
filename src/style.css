@@ -1,0 +1,122 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0e14;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #fff;
+}
+#app canvas {
+  display: block;
+}
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.scoreboard {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: stretch;
+  background: rgba(10, 12, 18, 0.85);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  font-weight: 700;
+}
+.sb-team {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  font-size: 18px;
+}
+.sb-swatch {
+  width: 6px;
+  align-self: stretch;
+}
+.sb-score {
+  font-size: 24px;
+  min-width: 34px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.sb-mid {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.08);
+  font-variant-numeric: tabular-nums;
+}
+.sb-shot {
+  color: #ffb300;
+  min-width: 26px;
+  text-align: center;
+}
+.sb-shot.low {
+  color: #ff5252;
+}
+.meter {
+  position: absolute;
+  bottom: 90px;
+  left: 50%;
+  width: 220px;
+  height: 14px;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  overflow: hidden;
+  display: none;
+}
+.meter-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #42a5f5, #66bb6a);
+}
+.meter-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #fff;
+}
+.message {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 26px;
+  font-weight: 800;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.message.show {
+  opacity: 1;
+}
+.help {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.8;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+.controlled {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  font-size: 14px;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 6px 10px;
+  border-radius: 4px;
+}
